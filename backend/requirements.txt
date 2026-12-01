@@ -1,0 +1,9 @@
+
+Flask
+Flask-SQLAlchemy
+Flask-JWT-Extended
+Flask-Cors
+python-dotenv
+Pillow
+numpy
+email-validator
