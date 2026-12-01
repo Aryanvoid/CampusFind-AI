@@ -240,6 +240,75 @@ function App() {
   }
 
 
+  if (currentPage === "my-reports") {
+    const myReports = reports.filter(
+      (report) => Number(report.user_id) === Number(user.id)
+    );
+
+    return (
+      <div className="min-h-screen bg-slate-950 text-white p-6 md:p-10">
+        <button
+          onClick={() => setCurrentPage("dashboard")}
+          className="text-slate-400 hover:text-white mb-8"
+        >
+          ← Back to Dashboard
+        </button>
+
+        <h1 className="text-3xl font-bold mb-2">My Reports</h1>
+        <p className="text-slate-400 mb-8">
+          Manage the items you have reported.
+        </p>
+
+        {reportsLoading ? (
+          <p>Loading your reports...</p>
+        ) : myReports.length === 0 ? (
+          <p className="text-slate-400">
+            You haven't submitted any reports yet.
+          </p>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {myReports.map((report) => (
+              <button
+                key={report.id}
+                onClick={() => {
+                  setSelectedReport(report);
+                  setCurrentPage("report-details");
+                }}
+                className="text-left bg-slate-900 border border-slate-800 rounded-2xl p-5 hover:border-indigo-500"
+              >
+                <span className={
+                  report.report_type === "lost"
+                    ? "text-red-400 uppercase text-xs font-bold"
+                    : "text-emerald-400 uppercase text-xs font-bold"
+                }>
+                  {report.report_type}
+                </span>
+
+                <h2 className="text-xl font-semibold mt-3">
+                  {report.title}
+                </h2>
+
+                <p className="text-slate-400 text-sm mt-2">
+                  {report.description}
+                </p>
+
+                <p className="text-slate-500 text-sm mt-3">
+                  Location: {report.location}
+                </p>
+
+                <p className="text-slate-500 text-sm mt-2">
+                  Status: {report.status}
+                </p>
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+    );
+  }
+
+
+
   if (currentPage === "create-report") {
     return (
       <CreateReport
@@ -279,11 +348,16 @@ function App() {
             <Search size={19} />
             Browse Items
           </a>
-          <a className="nav-item">
+          <a className="nav-item" onClick={() => {
+            setReportType("lost");
+            setCurrentPage("create-report");
+          }}>
             <PlusCircle size={19} />
             Report an Item
           </a>
-          <a className="nav-item">
+          <a className="nav-item"
+
+            onClick={() => setCurrentPage("my-reports")}>
             <Package size={19} />
             My Reports
           </a>
@@ -546,7 +620,13 @@ function App() {
                       </span>
                     ))}
 
-                    <button className="match-button">
+                    <button
+                      className="match-button"
+                      onClick={() => {
+                        setSelectedReport(match.found_report);
+                        setCurrentPage("report-details");
+                      }}
+                    >
                       Review Match
                     </button>
                   </div>

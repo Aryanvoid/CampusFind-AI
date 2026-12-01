@@ -118,11 +118,10 @@ export default function BrowseItems({ onBack, onSelectReport }) {
                 )}
 
                 <div className="p-5">
-                  <span className={`text-xs font-semibold uppercase ${
-                    report.report_type === "lost"
+                  <span className={`text-xs font-semibold uppercase ${report.report_type === "lost"
                       ? "text-red-400"
                       : "text-emerald-400"
-                  }`}>
+                    }`}>
                     {report.report_type}
                   </span>
 
@@ -134,8 +133,14 @@ export default function BrowseItems({ onBack, onSelectReport }) {
                     {report.description}
                   </p>
 
-                  <p className="text-sm text-slate-500 mt-4">
-                    {report.location}
+                  <p className="text-sm text-slate-500 mt-3">
+                    <span className="text-slate-400">Location:</span> {report.location}
+                  </p>
+
+                  <p className="text-sm text-slate-400 mt-2">
+                    Reported by: <span className="text-white font-medium">
+                      {report.reporter_name || "Unknown"}
+                    </span>
                   </p>
                 </div>
               </button>

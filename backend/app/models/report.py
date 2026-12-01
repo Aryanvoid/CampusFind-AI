@@ -59,6 +59,7 @@ class Report(db.Model):
             "report_type": self.report_type,
             "status": self.status,
             "user_id": self.user_id,
+            "reporter_name": self.user.full_name if self.user else "Unknown",
             "created_at": (
                 self.created_at.isoformat()
                 if self.created_at else None

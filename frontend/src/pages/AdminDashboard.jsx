@@ -208,6 +208,41 @@ export default function AdminDashboard({ user, onLogout, onBack }) {
         }
     };
 
+    const handleClaimStatus = async (claimId, status) => {
+        try {
+            await API.put(`/admin/claims/${claimId}/status`, {
+                status: status
+            });
+
+            // Update claim status immediately
+            setClaims((previousClaims) =>
+                previousClaims.map((claim) =>
+                    claim.id === claimId
+                        ? { ...claim, status: status }
+                        : claim
+                )
+            );
+
+            // Refresh dashboard statistics
+            const statsResponse = await API.get("/admin/stats");
+            setStats(statsResponse.data.stats);
+
+            alert(
+                status === "approved"
+                    ? "Claim approved successfully!"
+                    : "Claim rejected successfully!"
+            );
+
+        } catch (error) {
+            console.error("Failed to update claim:", error);
+
+            alert(
+                error.response?.data?.message ||
+                "Failed to update claim status."
+            );
+        }
+    };
+
 
     return (
         <div className="min-h-screen bg-slate-950 text-white flex">
